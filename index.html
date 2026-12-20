@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rene Maes paintings</title>
+<meta name="claude:search" content="Portfolio website of a Belgian abstract painter living in a Lithuanian forest. Visitors browse a slideshow of layered line paintings, open a page of details for each work, read how the layers are built, and plan a studio visit. White gallery look with large pictures and deep blue accents; an artist website draft.">
+<meta name="description" content="Rene Maes is a Belgian painter living in a Lithuanian forest. Abstract paintings built from lines, in 50 layers and more.">
+<meta property="og:title" content="Rene Maes, paintings from a Lithuanian forest">
+<meta property="og:image" content="https://mkrivoshein-zz.github.io/rene-maes/images/moonlight.jpg">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fcfcfb;--ink:#2b3133;--soft:#5c686c;--olive:#1f5875;--line:#d9dcd9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.65 Raleway,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"lnum"}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,4vw,44px);padding:14px 16px 0}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+header>a{display:table;margin:clamp(26px,5vw,52px) auto clamp(26px,4.4vw,46px);color:var(--olive);text-decoration:none;text-transform:uppercase;line-height:1}
+header span{display:block;font-size:clamp(17px,2.2vw,23px)}
+header b{display:block;font-weight:400;font-size:clamp(46px,8vw,88px);white-space:nowrap;line-height:.95;margin:6px 0 0 -.05em}
+main{flex:1}
+main>section{max-width:1240px;margin:auto;padding:0 max(16px,4vw)}
+main>section[hidden]{display:none}
+main>.wide{max-width:none;padding:0}#show{position:relative}
+#strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+#strip button{flex:0 0 100%;scroll-snap-align:center;padding:0;border:0;background:none;cursor:zoom-in}
+#strip img{width:100%;height:clamp(300px,62vh,760px);object-fit:cover}
+.arrow{position:absolute;top:50%;width:56px;height:76px;margin-top:-38px;border:0;background:#1b2a2c99;color:#fff;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{background:#1b2a2cd9}
+.arrow svg{width:22px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6}
+.prev{left:0}.next{right:0}
+h1{font-weight:300;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 28px;padding-top:28px;border-top:1px solid var(--line)}
+figure a{display:block}figcaption a{text-decoration:none}
+#works{columns:2;column-gap:clamp(18px,3.4vw,44px)}
+figure{margin:0 0 clamp(28px,4vw,48px);break-inside:avoid}
+figure img{width:100%;height:auto}
+figcaption{padding-top:10px;color:var(--soft)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-underline-offset:5px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:start}
+.two img{width:100%;height:clamp(280px,56vh,560px);object-fit:cover}
+dl{margin:0}dl div{padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0;color:var(--soft)}
+p{margin:0 0 20px;max-width:60ch}
+.intro{max-width:1240px;margin:auto;padding:clamp(36px,6vw,76px) max(16px,4vw)}
+.intro p{font-weight:300;font-size:clamp(24px,3.1vw,36px);line-height:1.35;max-width:30em;margin:0;text-wrap:pretty}
+.band{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#12344b;color:#f4f2e9}
+.band.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#e9e7da;color:var(--ink)}.band.flip img{order:2;object-position:54% 60%}
+.band img{width:100%;height:100%;min-height:clamp(260px,44vw,540px);object-fit:cover}
+.band div{align-self:center;padding:clamp(28px,5vw,72px) max(16px,4vw)}
+h2{font-weight:300;font-size:clamp(28px,3.8vw,42px);line-height:1.12;margin:0 0 18px;text-wrap:balance}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid currentColor;text-decoration:none;font-weight:500}
+.go:hover{background:var(--olive);border-color:var(--olive);color:#fff}
+video{display:block;width:100%;background:#12344b}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.6vw,48px);margin:clamp(26px,4vw,44px) 0}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
+h3{font-weight:500;font-size:21px;line-height:1.3;margin:0 0 8px}.three p{margin:0;color:var(--soft)}
+.wideimg{width:100%;height:clamp(280px,68vh,700px);object-fit:cover;object-position:50% 62%}
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4.4vw,56px);align-items:start;margin-bottom:24px}
+.work button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.work button img{width:100%;height:auto;max-height:82vh;object-fit:contain;object-position:left top}
+.work .go{margin-top:24px}
+footer{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;max-width:1240px;width:100%;margin:clamp(36px,6vw,72px) auto 0;padding:18px max(16px,4vw) 30px;color:var(--soft);font-size:14px}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fcfcfb}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big{width:100%;height:100%;object-fit:contain;padding:clamp(12px,3vw,36px) clamp(12px,7vw,90px) 8px}
+#cap{text-align:center;padding:6px 60px 22px;margin:0;max-width:none}
+#shut{position:absolute;right:8px;top:8px;min-width:64px;height:44px;border:0;background:#fcfcfbe6;color:var(--ink);font:500 16px Raleway,sans-serif;cursor:pointer}
+@media(max-width:640px){#works{columns:1}.two,.three,.work,.band,.band.flip{grid-template-columns:minmax(0,1fr)}.band.flip img{order:0}.arrow{width:44px;height:60px;margin-top:-30px}nav{gap:0 15px}nav a{font-size:14px}#big{padding:52px 8px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a href="#portfolio">Portfolio</a><a href="#process">Process</a><a href="#visit">Visit</a><a href="#profile">Profile</a><a href="#contact">Contact</a></nav>
+  <a href="#home"><span>The artwork of</span><b>Rene Maes</b></a>
+</header>
+<main>
+  <section class="wide" data-v="home"><div id="show">
+    <div id="strip" tabindex="0" aria-label="Selected paintings"></div>
+    <button class="arrow prev" id="sp" aria-label="Previous painting"><svg viewBox="0 0 22 34"><path d="M18 3 4 17l14 14"/></svg></button>
+    <button class="arrow next" id="sn" aria-label="Next painting"><svg viewBox="0 0 22 34"><path d="m4 3 14 14L4 31"/></svg></button>
+  </div>
+  <div class="intro"><p>I am a Belgian painter. Ten years ago I moved to Lithuania, into the forest. I paint lines, layer over layer.</p></div>
+  <div class="band"><img src="images/evolution.jpg" alt="Rene Maes at work on Evolution, a canvas taller than he is, striped in blue and magenta" style="object-position:50% 70%"><div><h2>At least 50 layers in every painting</h2><p>This is “Evolution” in the making, in 2017.</p><a class="go" href="#process">How I paint</a></div></div>
+  <div class="band flip"><img src="images/house.jpg" alt="The house in winter: a grey manor with a white porch, snow on the roof and lawn"><div><h2>Come and see them where they are made</h2><p>Visit the studio, walk in the forest and stay for dinner.</p><a class="go" href="#visit">Plan a visit</a></div></div>
+  </section>
+  <section data-v="portfolio" hidden><h1>Portfolio</h1><div id="works"></div></section>
+  <section data-v="painting" hidden><h1 id="pname"></h1><div class="work"><button id="pbtn"></button><div><dl id="pinfo"></dl><a class="go" href="#contact" id="ask">Ask about this painting</a></div></div><div id="pvid"></div><a class="back" href="#portfolio">All paintings</a></section>
+  <section data-v="process" hidden><h1>Process</h1>
+    <div class="two"><img src="images/evolution.jpg" alt="Rene Maes at work on Evolution, a canvas striped in blue and magenta" style="height:auto"><div><h2>A painting takes at least 50 layers</h2><p>I paint lines, one layer over another. Each layer changes what is underneath. Most of them disappear, but they give the finished painting its depth.</p><dl><div><dt>In the picture</dt><dd>“Evolution” in the making, June 2017</dd></div><div><dt>Timelapse</dt><dd>Film of a painting growing layer by layer to add</dd></div></dl></div></div>
+    <div class="three pics"><div><img src="images/white-lines.jpg" alt="Rene Maes rubbing a canvas of white and yellow vertical lines with a cloth"><p>At work on a white canvas, 2016</p></div><div><img src="images/minute.jpg" alt="Rene Maes wiping the lower edge of Minute, a violet and grey canvas"><p>“Minute” in the making, 2017</p></div><div><img src="images/close-up.jpg" alt="Close-up of cracked, raised paint in orange and gold"><p>Close-up of the paint, 2016</p></div></div></section>
+  <section data-v="visit" hidden><h1>Visit the studio</h1><img class="wideimg" src="images/house.jpg" alt="The house in winter: a grey manor with a white porch, snow on the roof and lawn">
+    <div class="three pics"><div><img src="images/moonlight-studio.jpg" alt="A large blue painting on an easel in a bright room"><h3>The studio</h3><p>See finished paintings and work in progress, and hear the full story of each one.</p></div><div><img src="images/pine-forest.jpg" alt="Sunlit pine forest with a mossy floor"><h3>The forest</h3><p>Walk through the Lithuanian forest around the house.</p></div><div><img src="images/chanterelles.jpg" alt="A plate of fresh chanterelles"><h3>Dinner</h3><p>Stay for dinner and take your time with the paintings.</p></div></div>
+    <div class="two"><div><h2>Planning your trip</h2><p>Visits are by arrangement. Write with the dates you have in mind.</p><a class="go" href="#contact">Arrange a visit</a></div><dl>
+    <div><dt>Where</dt><dd>Nearest town, and distance from Vilnius or Kaunas airport, to add</dd></div>
+    <div><dt>When</dt><dd>Seasons and days open to visitors to add</dd></div>
+    <div><dt>Group size and cost</dt><dd>To add</dd></div>
+    <div><dt>Languages</dt><dd>To add</dd></div></dl></div><img class="wideimg" style="margin-top:clamp(28px,4vw,52px)" src="images/lake.jpg" alt="A small lake with reeds and forest under a blue sky"></section>
+  <section data-v="profile" hidden><h1>Profile</h1><div class="two"><img src="images/portrait.jpg" alt="Rene Maes in a winter birch forest" style="height:auto"><div>
+    <p>I am Belgian. Ten years ago I moved to Lithuania, into the forest.</p><p>My paintings are made of lines. Every one has at least 50 layers.</p><dl>
+    <div><dt>Why Lithuania, why the forest</dt><dd>Rene’s own story to add</dd></div>
+    <div><dt>Materials</dt><dd>Paint and surface to add</dd></div>
+    <div><dt>Exhibitions and collections</dt><dd>To add, with places and years</dd></div></dl>
+    <img src="images/signature.jpg" alt="Signature Rene.be in gold on a dark canvas" style="height:auto;max-width:340px;margin-top:28px"></div></div></section>
+  <section data-v="contact" hidden><h1>Contact</h1><div class="two"><img src="images/moonlight.jpg" alt="Moonlight, a painting of vertical blue and green lines"><div>
+    <p id="about" hidden></p><p>To buy a painting, arrange a visit or propose an exhibition, write to me.</p><dl>
+    <div><dt>Email</dt><dd>Address at renemaes.com to add</dd></div>
+    <div><dt>Shipping abroad</dt><dd>Countries, packing and insurance to add</dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/renemariamaes">@renemariamaes</a></dd></div></dl></div></div></section>
+</main>
+<footer><span>© 2026 Rene Maes</span><a href="https://www.instagram.com/renemariamaes">Instagram</a><span>Draft: details marked “to add” are still missing.</span></footer>
+<dialog id="box" aria-label="Enlarged painting"><img id="big" alt=""><p id="cap"></p>
+  <button class="arrow prev" id="bp" aria-label="Previous painting"><svg viewBox="0 0 22 34"><path d="M18 3 4 17l14 14"/></svg></button>
+  <button class="arrow next" id="bn" aria-label="Next painting"><svg viewBox="0 0 22 34"><path d="m4 3 14 14L4 31"/></svg></button>
+  <button id="shut">Close</button></dialog>
+<script>
+{
+// EDIT HERE. To replace a painting: put the photo in images/, then change file, title, w and h (pixels).
+// Fill in year, size, medium, status, price and story; anything left out shows as "To add".
+// video: optional timelapse file in images/. extra: optional second photo, for example the painting in a room.
+const works=[
+ {file:'moonlight.jpg',title:'Moonlight',w:1600,h:800,size:'200 × 100 cm',extra:{file:'moonlight-studio.jpg',alt:'Moonlight on the easel in a room with a brick wall'}},
+ {file:'xploration-room.jpg',title:'Xploration',w:1080,h:810,extra:{file:'xploration.jpg',alt:'Detail of Xploration, pale blue and ochre vertical lines'}},
+ {file:'minute.jpg',title:'Minute, in the making',w:1080,h:1080,year:'2017',story:'It changes a little every minute of the day, with the light.'},
+ {file:'perseverance.jpg',title:'Perseverance',w:638,h:638,year:'2016',story:'The lines stand for each walk already made, without giving up on getting to the end of it. Now an empty canvas is being made again, for new walks to be walked.'},
+ {file:'evolution.jpg',title:'Evolution, in the making',w:1080,h:1080,year:'2017'},
+ {file:'grey-lines.jpg',title:'Vertical lines in grey, title to add',w:1080,h:810,year:'2016'},
+ {file:'blue-grey-lines.jpg',title:'Horizontal lines in blue and grey, title to add',w:1080,h:1080,year:'2016'}];
+const slides=['moonlight.jpg','xploration-room.jpg','minute.jpg','evolution.jpg'];
+const facts=[['Year','year'],['Size','size'],['Medium','medium'],['Availability','status'],['Price','price'],['The story','story']];
+
+const $=i=>document.getElementById(i),src=f=>'images/'+f,by=f=>works.find(w=>w.file===f);
+let list=works,at=0;
+const pic=(w,eager)=>`<img src="${src(w.file)}" alt="${w.title}" width="${w.w}" height="${w.h}"${eager?'':' loading="lazy"'}>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('strip').innerHTML=slides.map((f,i)=>`<button data-f="${f}" aria-label="Enlarge ${by(f).title}">${pic(by(f),i<2)}</button>`).join('');
+$('works').innerHTML=works.map(w=>{const k=w.file.split('.')[0];return `<figure><a href="#${k}" tabindex="-1" aria-hidden="true">${pic(w,1)}</a><figcaption><a href="#${k}">${w.title}</a></figcaption></figure>`}).join('');
+const step=d=>{const s=$('strip'),n=slides.length,i=Math.round(s.scrollLeft/s.clientWidth);s.scrollTo({left:(i+d+n)%n*s.clientWidth,behavior:still?'auto':'smooth'})};
+$('sp').onclick=()=>step(-1);$('sn').onclick=()=>step(1);
+$('strip').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};
+const show=i=>{at=(i+list.length)%list.length;const w=list[at];$('big').src=src(w.file);$('big').alt=w.title;$('cap').textContent=w.title};
+const open=(l,f)=>{list=l;show(l.findIndex(w=>w.file===f));$('box').showModal()};
+$('strip').onclick=e=>{const b=e.target.closest('[data-f]');if(b)open(slides.map(by),b.dataset.f)};
+const id=w=>w.file.split('.')[0];let cur=null;
+$('pbtn').onclick=()=>open(works,cur.file);
+$('ask').onclick=()=>{asked=cur};let asked=null;
+$('bp').onclick=()=>show(at-1);$('bn').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
+$('box').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)show(at+d)};
+const route=()=>{
+  const h=location.hash.slice(1),w=works.find(x=>id(x)===h);
+  const v=w?'painting':h!=='painting'&&document.querySelector(`[data-v="${CSS.escape(h)}"]`)?h:'home';
+  if($('box').open)$('box').close();
+  for(const m of document.querySelectorAll('video'))m.pause();
+  for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!==v;
+  if(w){cur=w;$('pname').textContent=w.title;$('pbtn').innerHTML=pic(w,1);
+    $('pinfo').innerHTML=facts.map(([n,k])=>`<div><dt>${n}</dt><dd>${w[k]||'To add'}</dd></div>`).join('')+'<div><dt>Layers</dt><dd>At least 50</dd></div>';
+    $('pvid').innerHTML=w.video?`<h2>How it was painted</h2><video src="images/${w.video}" controls playsinline muted preload="metadata" aria-label="Timelapse of ${w.title}"></video>`:'';
+    if(w.extra)$('pvid').innerHTML+=`<img class="wideimg" src="images/${w.extra.file}" alt="${w.extra.alt}">`}
+  if(v==='contact'){$('about').hidden=!asked;if(asked)$('about').textContent=`You are asking about “${asked.title}”. Please mention the title in your message.`;asked=null}
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(w?'portfolio':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
